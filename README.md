@@ -6,11 +6,12 @@ This is an integration reference, not an official production Marpos website. The
 
 ## Run
 
-Use Node 22.12 or newer (a supported even-numbered Node release).
+Use Node 24. The local version pin and GitHub Actions both use `.nvmrc`.
 
 ```sh
 git clone https://github.com/ludulicious/marpos-studio-astro-reference.git
 cd marpos-studio-astro-reference
+nvm use # if you use nvm
 npm ci
 npm run dev
 ```
@@ -38,7 +39,7 @@ Install the Front Matter CMS extension and open the repository root in VS Code. 
 
 - **Content dashboard:** Pages and Blog use the project's actual frontmatter fields. New chapters are Markdown by default; existing Markdown, MDX and Markdoc files are recognized. Edit MDX/Markdoc bodies in source and preview them through Astro.
 - **Data dashboard:** Authors, Categories, Photos and Videos are single-record JSON/YAML files with forms matching the Astro schemas. Category creation uses `.yaml`; the Astro loader accepts both existing `.yml` files and new `.yaml` files.
-- **Media:** `public/` is the public root, so image references stay `/images/...`, not `/public/images/...` or content-relative paths. Pasted images go into `public/images/`. Add both `src` and meaningful `alt` text when filling a hero image.
+- **Media:** Front Matter uses the workspace root to write `/src/assets/...` references. Pasted images go into `src/assets/images/`. Add both `src` and meaningful `alt` text when filling a hero image.
 - **Preview:** Start the site with the extension's server action or `npm run dev`. The configured host is `http://localhost:4321`; change it if Astro chooses another port. Blog previews use `/blog/<id>/`. Existing numbered pages carry hidden `slug` aliases for Front Matter, including `index` for the home page. Astro's custom Pages loader still generates IDs from filenames, so these aliases do not change website routes. If renaming a page's descriptive filename, keep its preview alias and `studio.preview.json` mapping in sync; unnumbered new pages need no alias.
 - **Publication:** Blog status uses the existing `draft`/`published` values, not a separate boolean `draft` field. Author, topic, video and related-story fields store existing entry IDs, not labels or URLs. Front Matter's forms are authoring aids: `npm run check` and `npm run build` remain the final validation, including Astro's cross-field date check.
 
@@ -60,15 +61,15 @@ The headings, descriptions, introductions and optional hero/call-to-action conte
 
 `studio.preview.json` maps the home page to `/` and author/topic records to their shared pages. New authors and topics inherit those shared preview destinations. Studio infers `/blog` from the dynamic Astro story route, and new ordinary pages use the root route. Renaming or moving the specially mapped home page also requires updating its mapping and home-page query.
 
-Images live in `public/images/`. The `hero` field stores `{ src, alt }`, which Studio recognises as media; use `/images/...` paths when selecting or uploading. Markdown body images exercise the story editor's image support separately.
+The project-root `.navigation.yml` sets Marpos Studio's media root to `src/assets`. The Photos and Videos collections use `images/library` within that root for uploads. The `hero` field stores `{ src, alt }`, with source references such as `/src/assets/images/library/room-to-grow.jpg`. Markdown body images use the same source paths.
 
 ### Image optimization
 
 `src/components/OptimizedImage.astro` uses Astro's `Image` for cards and video posters, and `Picture` for heroes, full photos, and Markdoc body images. It generates responsive widths, WebP images, and AVIF/WebP sources with JPEG fallbacks for pictures. Local metadata supplies the aspect ratio and caps generated widths at the original dimensions. The home hero loads eagerly; other images use Astro's lazy-loading default.
 
-Studio's `/images/...` paths stay editable. `src/lib/images.ts` imports files from `public/images/` into Astro's asset pipeline; originals also remain available at their public URLs for downloads and copied image paths. Markdown and MDX body images are resolved to local imports by `src/lib/remark-images.mjs`, then optimized by Astro's native Markdown image support. Markdoc delegates to the shared image component. New uploads are discovered by Vite's image glob without maintaining a separate image list.
+`src/lib/images.ts` imports files from `src/assets/` into Astro's asset pipeline. Markdown and MDX body images are resolved to local imports by `src/lib/remark-images.mjs`, then optimized by Astro's native Markdown image support. Markdoc delegates to the shared image component. New uploads are discovered by Vite's image glob.
 
-Optimized variants are generated at build time under `_astro/`, including the configured GitHub Pages base path. YouTube fallback posters are authorized through the narrow `i.ytimg.com/vi/**` remote pattern; builds that use these remote fallbacks need network access. Social sharing metadata and original download links continue to use the original images.
+Astro emits original images and optimized variants under `_astro/` with the configured GitHub Pages base path. Social sharing metadata and photo downloads link to the emitted originals. **Copy image path** copies the source reference for reuse in Studio. YouTube fallback posters are authorized through `i.ytimg.com/vi/**`, so builds that use them need network access.
 
 
 ## Markdoc example
@@ -86,7 +87,7 @@ In Studio, edit the frontmatter in **Details** and the MDX in the story’s sour
 ## Suggested acceptance session
 
 1. Open **Your first content edit in Marpos Studio**. Change the title, description and opening paragraph; try visual/source switching and checklists. Preview, save, reopen, then verify the journal list and home page reflect the saved edit.
-2. Change its nested hero image and alternative text. Preview both the story and journal list. Upload an image into `public/images/` and confirm the path still works after reopening.
+2. Change its nested hero image and alternative text. Preview both the story and journal list. Upload an image and confirm that its `/src/assets/...` path still works after reopening.
 3. Change its author, topics and related stories using reference pickers. Check the byline, topic links and **Keep reading** section. Edit the shared author's name and a topic's description; preview `/team/` and `/topics/` to see the data collections render.
 4. Set the update date before the publication date and use **Revalidate**. Expect feedback on `updatedDate`; repair the date. Clear a required description and confirm a draft can retain incomplete work with validation feedback. An invalid changed document should block GitHub publication.
 5. Create a new blog story with the required details, an existing author and at least one topic. Set status to `draft`. Preview its `/blog/<id>/` route. It should appear in development, while `npm run build` excludes it. Set status to `published`, rebuild, and confirm it appears in the static site and RSS.
@@ -131,11 +132,11 @@ The existing `/blog/` URLs now host an ordered user manual. The shared layout ad
 
 The media library at `/library/` contains 24 local CC0 photos and three externally hosted CMS tutorial videos. Search matches titles, descriptions, collections, and creators. Search and collection filters persist in the URL. Without JavaScript, the complete list and detail pages remain usable; video source/written-guide links also remain available.
 
-- Photos: `public/images/library/`, with searchable metadata in `content/photos/` and `content/videos/`. Detail pages expose source credits, licenses, dimensions, alt text, image-path copying, and a local download.
+- Photos: `src/assets/images/library/`, with searchable metadata in `content/photos/` and `content/videos/`. Detail pages expose source credits, licenses, dimensions, alt text, image-path copying, and a local download.
 - Videos: official WordPress.org and WordPress.com YouTube embeds. Players load only after pressing **Watch lesson**. Each has native playback controls and captions plus an original lesson/written-guide link. They demonstrate WordPress interfaces, clearly distinguished from Marpos instructions.
 - Reuse a video: set a chapter’s `videos` reference array to an existing media ID. The template renders it under **Watch & learn**. Keep video records’ `youtubeId` to a valid 11-character YouTube ID.
 - Edit media metadata in Studio’s **Photos** and **Videos** collections. The explicit preview mappings open each initial asset’s detail page. If adding a new record, add its mapping to `studio.preview.json` if route inference cannot find it.
-- Keep source paths in content root-relative, such as `/images/library/room-to-grow.jpg`. `sitePath()` and the Markdown integrations apply the deployment base.
+- Use project-root paths such as `/src/assets/images/library/room-to-grow.jpg` in content. Astro applies the deployment base when it generates browser URLs.
 
 ### Media provenance and licenses
 

@@ -3,7 +3,7 @@ import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const media = z.object({
-  src: z.string().startsWith('/images/'),
+  src: z.string().startsWith('/src/assets/'),
   alt: z.string().min(1, 'Describe the image for readers using a screen reader.'),
 });
 const pageFields = {

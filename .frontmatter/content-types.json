@@ -11,7 +11,7 @@
           "title": "Hero image",
           "type": "fields",
           "fields": [
-            { "name": "src", "title": "Image", "type": "image", "isPreviewImage": true, "required": true, "description": "A root-relative /images/... path." },
+            { "name": "src", "title": "Image", "type": "image", "isPreviewImage": true, "required": true, "description": "A root-relative /src/assets/images/... path." },
             { "name": "alt", "title": "Alternative text", "type": "string", "single": true, "required": true }
           ]
         }

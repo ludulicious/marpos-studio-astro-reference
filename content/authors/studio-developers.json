@@ -3,7 +3,7 @@
   "role": "Frontend developer",
   "bio": "Lucas connects thoughtful design with the details that make a website work. His guides explore Astro collections, reusable components, and a smooth editing experience in Studio.",
   "avatar": {
-    "src": "/images/authors/lucas-vermeer.webp",
+    "src": "/src/assets/images/authors/lucas-vermeer.webp",
     "alt": "A smiling man with short dark hair wearing a white T-shirt."
   }
 }

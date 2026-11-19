@@ -5,10 +5,10 @@
   "frontMatter.preview.host": "http://localhost:4321",
   "frontMatter.preview.trailingSlash": true,
   "frontMatter.content.publicFolder": {
-    "path": "public",
+    "path": "/",
     "relative": false
   },
-  "frontMatter.media.pasteFolder": "[[workspace]]/public/images",
+  "frontMatter.media.pasteFolder": "[[workspace]]/src/assets/images",
   "frontMatter.content.supportedFileTypes": ["md", "mdx", "mdoc"],
   "frontMatter.content.draftField": {
     "name": "status",

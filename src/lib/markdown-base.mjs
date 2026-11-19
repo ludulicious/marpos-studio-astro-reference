@@ -1,6 +1,6 @@
 import { withBase } from './base-path.mjs';
 
-// Content stays portable: authors keep writing /blog/... and /images/... in Studio.
+// Add the deployment base to rendered local links and URLs.
 export default function markdownBase({ base = '/' } = {}) {
   return function transform(tree) {
     function visit(node) {

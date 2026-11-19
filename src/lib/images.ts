@@ -1,13 +1,18 @@
 import type { ImageMetadata } from 'astro';
+import { sitePath } from './urls';
 
-// Import public files as assets without changing Studio's editable /images/... URLs.
 const images = import.meta.glob<{ default: ImageMetadata }>(
-  '/public/images/**/*.{jpg,jpeg,png,webp,avif,gif,JPG,JPEG,PNG}',
+  '/src/assets/**/*.{jpg,jpeg,png,webp,avif,gif,JPG,JPEG,PNG}',
 );
 
 export async function imageSource(src: string): Promise<ImageMetadata | string> {
-  if (!src.startsWith('/images/')) return src;
-  const load = images[`/public${src}`];
-  if (!load) throw new Error(`Image not found in public: ${src}`);
+  if (!src.startsWith('/src/assets/')) return src;
+  const load = images[src] ?? images[decodeURI(src)];
+  if (!load) throw new Error(`Image not found: ${src}`);
   return (await load()).default;
+}
+
+export async function imageUrl(src: string): Promise<string> {
+  const image = await imageSource(src);
+  return typeof image === 'string' ? sitePath(image) : image.src;
 }

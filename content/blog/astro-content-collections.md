@@ -8,7 +8,7 @@ categories: ["astro", "editing"]
 tags: ["Astro", "schemas"]
 featured: false
 readingMinutes: 6
-hero: {"src": "/images/library/carved-in-stone.jpeg", "alt": "A beautiful view of the Sun Temple\u2019s intricately carved entrance, featuring ornate stone pillars, detailed sculptures, and symmetrical architecture under a clear blue sky. Location: Sun Temple, Modhera, Mehsana district, Gujarat."}
+hero: {"src": "/src/assets/images/library/carved-in-stone.jpeg", "alt": "A beautiful view of the Sun Temple\u2019s intricately carved entrance, featuring ornate stone pillars, detailed sculptures, and symmetrical architecture under a clear blue sky. Location: Sun Temple, Modhera, Mehsana district, Gujarat."}
 chapter: 9
 videos: []
 ---
